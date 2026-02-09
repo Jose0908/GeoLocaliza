@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GeoLocaliza</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="localizacao-container">
+      <h1>Bem-vindo ao GeoLocaliza!</h1>
+
+      <div class="bloco-localizacao">
+        <div class="icone-local">📍</div>
+
+        <div class="info-local">
+          <h3>Seu ponto de partida:</h3>
+          <span id="localizacao" class="texto-local"></span>
+
+          <div class="coordenadas-local">
+            <span class="coord-item">
+              <strong>Lat:</strong> <span id="lat"></span>
+            </span>
+            <span class="coord-item">
+              <strong>Long:</strong> <span id="long"></span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <main id="container">
+      <div class="posts-container">
+        <h2>Confira a sugestão de destinos!</h2>
+        <ul class="posts" id="post-lista"></ul>
+      </div>
+
+      <div class="favoritos">
+        <h2>Favoritos</h2>
+        <ul class="posts" id="favoritos-lista"></ul>
+      </div>
+    </main>
+
+    <script src="script.js" type="module"></script>
+  </body>
+</html>
