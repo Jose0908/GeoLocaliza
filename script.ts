@@ -61,7 +61,7 @@ const construirLista = (posts: Post[], lista: HTMLUListElement) => {
 };
 
 async function obterLocalizacaoPorIP() {
-  const resposta = await fetch("https://ipapi.co/json/");
+  const resposta = await fetch("https://ipinfo.io/json");
   return await resposta.json();
 }
 
@@ -73,9 +73,9 @@ const construirLocalizacao = (localizacao: any) => {
 
   if (!local || !latEl || !longEl) return;
 
-  local.textContent = `${localizacao.city} - ${localizacao.region}, ${localizacao.country_name}`;
-  latEl.textContent = localizacao.latitude;
-  longEl.textContent = localizacao.longitude;
+  local.textContent = `${localizacao.city} - ${localizacao.region}, ${localizacao.country}`;
+  latEl.textContent = localizacao.loc.split(",")[0];
+  longEl.textContent = localizacao.loc.split(",")[1];
 };
 
 

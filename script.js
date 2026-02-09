@@ -60,7 +60,7 @@ const construirLista = (posts, lista) => {
 };
 function obterLocalizacaoPorIP() {
     return __awaiter(this, void 0, void 0, function* () {
-        const resposta = yield fetch("https://ipapi.co/json/");
+        const resposta = yield fetch("https://ipinfo.io/json");
         return yield resposta.json();
     });
 }
@@ -70,9 +70,9 @@ const construirLocalizacao = (localizacao) => {
     const longEl = document.getElementById("long");
     if (!local || !latEl || !longEl)
         return;
-    local.textContent = `${localizacao.city} - ${localizacao.region}, ${localizacao.country_name}`;
-    latEl.textContent = localizacao.latitude;
-    longEl.textContent = localizacao.longitude;
+    local.textContent = `${localizacao.city} - ${localizacao.region}, ${localizacao.country}`;
+    latEl.textContent = localizacao.loc.split(",")[0];
+    longEl.textContent = localizacao.loc.split(",")[1];
 };
 let TODOS_POSTS = [];
 let listaPosts;
